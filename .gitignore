@@ -1,0 +1,27 @@
+# NetBeans project private configs (user-specific)
+nbproject/private/
+
+# NetBeans build folders
+build/
+dist/
+nbbuild/
+nbdist/
+
+# Compiled Java classes
+*.class
+
+# Package files
+*.jar
+*.war
+*.ear
+
+# NetBeans cache and temporary files
+private/
+*.nbattrs
+
+# Logs
+*.log
+
+# OS specific files (optional but recommended)
+.DS_Store
+Thumbs.db
