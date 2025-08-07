@@ -1,8 +1,11 @@
 package com.jz.ui;
 
 import com.jz.db.Database;
-import javax.swing.*;
-import java.awt.*;
+import java.awt.BorderLayout;
+import javax.swing.JButton;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
 
 public class ResultHistoryPage extends JPanel {
 

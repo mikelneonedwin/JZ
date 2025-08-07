@@ -1,6 +1,11 @@
 package com.jz.db;
 
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.DefaultTableModel;
@@ -12,8 +17,7 @@ public class Database {
     private static final String PASSWORD = "########";
 
     static {
-        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
-             Statement stmt = conn.createStatement()) {
+        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD); Statement stmt = conn.createStatement()) {
 
             String usersSql = "CREATE TABLE IF NOT EXISTS users ("
                     + "id SERIAL PRIMARY KEY, "
@@ -55,8 +59,7 @@ public class Database {
     // === USER OPERATIONS ===
     public static boolean createUser(String fullName, String email, String password) {
         String sql = "INSERT INTO users (full_name, email, password) VALUES (?, ?, ?)";
-        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD); PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setString(1, fullName);
             pstmt.setString(2, email);
@@ -79,8 +82,7 @@ public class Database {
 
     public static String getFullNameByEmail(String email) {
         String sql = "SELECT full_name FROM users WHERE email = ?";
-        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD); PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, email);
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
@@ -96,8 +98,7 @@ public class Database {
     // === QUESTION OPERATIONS ===
     public static boolean addQuestion(String category, String question, String[] options, String answer) {
         String sql = "INSERT INTO questions (category, question, options, answer) VALUES (?, ?, ?, ?)";
-        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD); PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setString(1, category);
             pstmt.setString(2, question);
@@ -122,9 +123,7 @@ public class Database {
 
     public static String[] getAllCategories() {
         String sql = "SELECT DISTINCT category FROM questions";
-        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
-             PreparedStatement pstmt = conn.prepareStatement(sql);
-             ResultSet rs = pstmt.executeQuery()) {
+        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD); PreparedStatement pstmt = conn.prepareStatement(sql); ResultSet rs = pstmt.executeQuery()) {
 
             List<String> categories = new ArrayList<>();
             while (rs.next()) {
@@ -139,8 +138,7 @@ public class Database {
 
     public static boolean saveQuizResult(String email, String category, int attempted, int correct, int wrong, double percentage) {
         String sql = "INSERT INTO quiz_results (email, category, attempted, correct, wrong, percentage) VALUES (?, ?, ?, ?, ?, ?)";
-        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD); PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             stmt.setString(1, email);
             stmt.setString(2, category);
@@ -160,14 +158,12 @@ public class Database {
         String[] columns = {"Name", "Category", "Attempted", "Correct", "Wrong", "Percentage", "Date"};
         DefaultTableModel model = new DefaultTableModel(columns, 0);
 
-        String sql = "SELECT u.full_name, qr.category, qr.attempted, qr.correct, qr.wrong, qr.percentage, qr.taken_at " +
-                     "FROM quiz_results qr " +
-                     "JOIN users u ON qr.email = u.email " +
-                     "ORDER BY qr.taken_at DESC";
+        String sql = "SELECT u.full_name, qr.category, qr.attempted, qr.correct, qr.wrong, qr.percentage, qr.taken_at "
+                + "FROM quiz_results qr "
+                + "JOIN users u ON qr.email = u.email "
+                + "ORDER BY qr.taken_at DESC";
 
-        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
-             Statement stmt = conn.createStatement();
-             ResultSet rs = stmt.executeQuery(sql)) {
+        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD); Statement stmt = conn.createStatement(); ResultSet rs = stmt.executeQuery(sql)) {
 
             while (rs.next()) {
                 model.addRow(new Object[]{

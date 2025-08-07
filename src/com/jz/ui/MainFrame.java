@@ -1,12 +1,14 @@
 package com.jz.ui;
 
-import javax.swing.*;
-import java.awt.*;
+import java.awt.CardLayout;
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
 
-public class MainFrame extends JFrame {
+public final class MainFrame extends JFrame {
 
-    private CardLayout cardLayout;
-    private JPanel mainPanel;
+    private final CardLayout cardLayout;
+    private final JPanel mainPanel;
 
     public static final String HOME = "Home";
     public static final String SIGNUP = "SignUp";
@@ -17,9 +19,6 @@ public class MainFrame extends JFrame {
     public static final String RESULT_HISTORY = "ResultHistory";
     public static final String QUIZ_COMPLETION = "QuizCompletion";
 
-
-    private QuizPage quizPage; // dynamically created
-
     public MainFrame() {
         setTitle("JZ Application");
         setSize(600, 500);
@@ -29,7 +28,6 @@ public class MainFrame extends JFrame {
         cardLayout = new CardLayout();
         mainPanel = new JPanel(cardLayout);
 
-        // Add pages
         mainPanel.add(new HomePage(this), HOME);
         mainPanel.add(new SignUpPage(this), SIGNUP);
         mainPanel.add(new SignInPage(this), SIGNIN);
@@ -41,11 +39,32 @@ public class MainFrame extends JFrame {
         showPage(HOME);
     }
 
+    public void showHomePage() {
+        cardLayout.show(mainPanel, HOME);
+    }
+
+    public void showSignUpPage() {
+        cardLayout.show(mainPanel, SIGNUP);
+    }
+
+    public void showSignInPage() {
+        cardLayout.show(mainPanel, SIGNIN);
+    }
+
+    public void showAboutPage() {
+        cardLayout.show(mainPanel, ABOUT);
+    }
+
+    public void showCategorySelectionPage() {
+        cardLayout.show(mainPanel, CATEGORY_SELECTION);
+    }
+
     public void showPage(String pageName) {
         cardLayout.show(mainPanel, pageName);
     }
 
-    // ✅ Called from CategorySelectionPage when user presses PLAY
+    private QuizPage quizPage;
+
     public void startQuiz(String category, int questionCount) {
         if (quizPage != null) {
             mainPanel.remove(quizPage);

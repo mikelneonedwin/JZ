@@ -1,7 +1,15 @@
 package com.jz.ui;
 
-import javax.swing.*;
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+import javax.swing.SwingConstants;
 
 public class HomePage extends JPanel {
 
@@ -14,11 +22,13 @@ public class HomePage extends JPanel {
         titleLabel.setForeground(Theme.PRIMARY_FOREGROUND);
 
         JTextArea description = new JTextArea(
-            "Welcome to JZ: A Quiz Application for Developers\n\n" +
-            "Choose a programming language, take a timed quiz, and test your skills.\n\n" +
-            "Available Categories: JavaScript, CSS, HTML, PHP, JSX, JSON,\n" +
-            "TypeScript, Node.js, Python, Java, Ruby, Dart, Bash"
-        );
+                """
+            Welcome to JZ: A Quiz Application for Developers
+            
+            Choose a programming language, take a timed quiz, and test your skills.
+            
+            Available Categories: JavaScript, CSS, HTML, PHP, JSX, JSON,
+            TypeScript, Node.js, Python, Java, Ruby, Dart, Bash""");
         description.setEditable(false);
         description.setWrapStyleWord(true);
         description.setLineWrap(true);
@@ -26,8 +36,8 @@ public class HomePage extends JPanel {
         description.setBackground(Theme.CARD);
         description.setForeground(Theme.FOREGROUND);
         description.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(Theme.BORDER),
-            BorderFactory.createEmptyBorder(10, 10, 10, 10)
+                BorderFactory.createLineBorder(Theme.BORDER),
+                BorderFactory.createEmptyBorder(10, 10, 10, 10)
         ));
 
         JButton loginBtn = createButton("Sign In");
@@ -56,8 +66,8 @@ public class HomePage extends JPanel {
         btn.setForeground(Theme.PRIMARY_FOREGROUND);
         btn.setFocusPainted(false);
         btn.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(Theme.BORDER),
-            BorderFactory.createEmptyBorder(8, 16, 8, 16)
+                BorderFactory.createLineBorder(Theme.BORDER),
+                BorderFactory.createEmptyBorder(8, 16, 8, 16)
         ));
         return btn;
     }

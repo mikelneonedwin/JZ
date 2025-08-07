@@ -1,10 +1,22 @@
 package com.jz.ui;
 
-import javax.swing.*;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.GridLayout;
+import java.awt.Image;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
 import javax.swing.border.EmptyBorder;
-import java.awt.*;
-import java.awt.image.BufferedImage;
-import java.net.URL;
 
 public class AboutPage extends JPanel {
 
@@ -17,15 +29,14 @@ public class AboutPage extends JPanel {
         container.setBorder(new EmptyBorder(20, 20, 20, 20));
         container.setBackground(Color.WHITE);
 
-        // === Profile Section ===
+        // SECTION PROFILE
         JPanel profilePanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 20, 10));
         profilePanel.setBackground(Color.WHITE);
 
         JLabel avatarLabel = new JLabel();
         avatarLabel.setPreferredSize(new Dimension(80, 80));
-        avatarLabel.setIcon(loadRoundedImage(
-                "https://avatars.githubusercontent.com/u/113316417?v=4", 
-                80, 80
+        avatarLabel.setIcon(new ImageIcon(
+                new ImageIcon("/home/winner/Downloads/Snapchat-172684640.jpg").getImage().getScaledInstance(80, 80, Image.SCALE_SMOOTH)
         ));
 
         JPanel namePanel = new JPanel();
@@ -47,14 +58,14 @@ public class AboutPage extends JPanel {
         container.add(profilePanel);
         container.add(Box.createVerticalStrut(20));
 
-        // === Intro Header ===
+        // SECTION INTRODUCTION
         JLabel introLabel = new JLabel("Hi, I’m Winner 👋🏾");
         introLabel.setFont(new Font("SansSerif", Font.BOLD, 26));
         introLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
         container.add(introLabel);
         container.add(Box.createVerticalStrut(20));
 
-        // === Info Grid ===
+        // SECTION INFO GRID
         JPanel infoGrid = new JPanel(new GridLayout(4, 2, 20, 8));
         infoGrid.setBackground(Color.WHITE);
         infoGrid.setBorder(new EmptyBorder(0, 20, 20, 20));
@@ -66,32 +77,32 @@ public class AboutPage extends JPanel {
 
         container.add(infoGrid);
 
-        // === Paragraphs ===
+        // SECTION PARAGRAPHS
         container.add(paragraph(
-            "I’m a fullstack web developer passionate about building clean, scalable applications " +
-            "while constantly exploring new technologies."
+                "I’m a fullstack web developer passionate about building clean, scalable applications "
+                + "while constantly exploring new technologies."
         ));
 
         container.add(paragraph(
-            "I enjoy working on modern web stacks with tools like Zustand, Firestore, Prisma, and " +
-            "Vite, and I’m big on writing structured, maintainable code (API facades, scoped " +
-            "architecture, offline-first apps—you name it)."
+                "I enjoy working on modern web stacks with tools like Zustand, Firestore, Prisma, and "
+                + "Vite, and I’m big on writing structured, maintainable code (API facades, scoped "
+                + "architecture, offline-first apps—you name it)."
         ));
 
         container.add(paragraph(
-            "Being naturally introverted, I thrive on focused, deep work and love solving challenging " +
-            "problems. Outside coding, I’m a music lover, anime fan, and a curious learner who’s " +
-            "always experimenting with new ways to make software more efficient and user-friendly."
+                "Being naturally introverted, I thrive on focused, deep work and love solving challenging "
+                + "problems. Outside coding, I’m a music lover, anime fan, and a curious learner who’s "
+                + "always experimenting with new ways to make software more efficient and user-friendly."
         ));
 
         container.add(paragraph(
-            "Between my studies and personal projects, I’m steadily sharpening my skills as a " +
-            "developer and problem-solver, aiming to transform ideas into functional, elegant " +
-            "solutions—one project at a time."
+                "Between my studies and personal projects, I’m steadily sharpening my skills as a "
+                + "developer and problem-solver, aiming to transform ideas into functional, elegant "
+                + "solutions—one project at a time."
         ));
 
-        // === Back Button ===
-        JButton backButton = new JButton("⬅ Back");
+        // SECTION BACK BUTTON
+        JButton backButton = new JButton("Back");
         backButton.setFont(new Font("SansSerif", Font.PLAIN, 14));
         backButton.setFocusPainted(false);
         backButton.setBackground(Color.WHITE);
@@ -130,24 +141,5 @@ public class AboutPage extends JPanel {
         area.setBackground(Color.WHITE);
         area.setBorder(new EmptyBorder(0, 0, 10, 0));
         return area;
-    }
-
-    private ImageIcon loadRoundedImage(String url, int width, int height) {
-        try {
-            ImageIcon icon = new ImageIcon(new URL(url));
-            Image image = icon.getImage().getScaledInstance(width, height, Image.SCALE_SMOOTH);
-
-            BufferedImage rounded = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
-            Graphics2D g2 = rounded.createGraphics();
-            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-
-            g2.setClip(new java.awt.geom.Ellipse2D.Float(0, 0, width, height));
-            g2.drawImage(image, 0, 0, null);
-            g2.dispose();
-
-            return new ImageIcon(rounded);
-        } catch (Exception e) {
-            return new ImageIcon();
-        }
     }
 }

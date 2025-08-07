@@ -1,6 +1,7 @@
 package com.jz.auth;
 
 public class Session {
+
     private static String loggedInEmail;
 
     public static String getEmail() {

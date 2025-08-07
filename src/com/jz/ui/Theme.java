@@ -1,6 +1,7 @@
 package com.jz.ui;
 
-import java.awt.*;
+import java.awt.Color;
+import java.awt.Font;
 
 public class Theme {
     public static final Color BACKGROUND = Color.decode("#fcfcfc");

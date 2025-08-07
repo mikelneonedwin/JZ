@@ -1,9 +1,9 @@
 package com.jz.ui;
 
-import com.jz.auth.Session;
-import com.jz.db.Database;
-import javax.swing.*;
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -11,6 +11,17 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Timer;
 import java.util.TimerTask;
+
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
+
+import com.jz.auth.Session;
+import com.jz.db.Database;
 
 public class QuizPage extends JPanel {
 
@@ -125,6 +136,7 @@ public class QuizPage extends JPanel {
     }
 
     private static class Question {
+
         String question;
         String[] options;
         String correctAnswer;

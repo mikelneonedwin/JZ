@@ -1,27 +1,38 @@
 package com.jz.ui;
 
-import com.jz.db.Database;
-
-import javax.swing.*;
-import javax.swing.border.Border;
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.Graphics;
+import java.awt.GridLayout;
+import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+import javax.swing.BorderFactory;
+import javax.swing.ButtonGroup;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JToggleButton;
+import javax.swing.SwingConstants;
+
+import com.jz.db.Database;
+
 public class CategorySelectionPage extends JPanel {
 
-    private MainFrame parent;
     private String selectedCategory = null;
     private int selectedQuestionCount = 0;
 
     public CategorySelectionPage(MainFrame parent) {
-        this.parent = parent;
-
         setLayout(new BorderLayout(20, 20));
         setBackground(Color.decode("#fcfcfc"));
         setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
-        // === Category Section ===
+        // SECTION CATEGORY SELECTION
         JPanel categorySection = new JPanel(new BorderLayout());
         categorySection.setBackground(Color.decode("#fcfcfc"));
 
@@ -65,7 +76,7 @@ public class CategorySelectionPage extends JPanel {
         for (int i = 1; i <= 40; i++) {
             JToggleButton button = createStyledButton(String.format("%02d", i));
             int count = i;
-            button.addActionListener(e -> selectedQuestionCount = count);
+            button.addActionListener(_ -> selectedQuestionCount = count);
 
             countGroup.add(button);
             countButtonsPanel.add(button);
