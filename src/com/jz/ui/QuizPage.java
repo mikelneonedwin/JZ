@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Timer;
 import java.util.TimerTask;
+import java.util.Collections;
 
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -93,7 +94,11 @@ public class QuizPage extends JPanel {
         questionText.setText(currentQ.question);
 
         optionsPanel.removeAll();
-        for (String opt : currentQ.options) {
+
+        List<String> shuffledOptions = new ArrayList<>(List.of(currentQ.options));
+        Collections.shuffle(shuffledOptions);
+
+        for (String opt : shuffledOptions) {
             JButton btn = new JButton(opt);
             btn.setFont(new Font("Outfit", Font.PLAIN, 14));
             btn.setBackground(Color.WHITE);

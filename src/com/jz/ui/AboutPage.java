@@ -86,7 +86,7 @@ public class AboutPage extends JPanel {
         container.add(paragraph(
                 "I enjoy working on modern web stacks with tools like Zustand, Firestore, Prisma, and "
                 + "Vite, and I’m big on writing structured, maintainable code (API facades, scoped "
-                + "architecture, offline-first apps—you name it)."
+                + "architecture, offline-first apps you name it)."
         ));
 
         container.add(paragraph(
@@ -98,7 +98,7 @@ public class AboutPage extends JPanel {
         container.add(paragraph(
                 "Between my studies and personal projects, I’m steadily sharpening my skills as a "
                 + "developer and problem-solver, aiming to transform ideas into functional, elegant "
-                + "solutions—one project at a time."
+                + "solutions, one project at a time."
         ));
 
         // SECTION BACK BUTTON
